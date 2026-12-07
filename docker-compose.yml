@@ -170,6 +170,61 @@ services:
     networks:
       - ufpb_sso_net
 
+  # ---------------------------------------------------------------------------
+  # 4. SERVIÇO DE MENSAGERIA E E-MAILS (mail-service) + Redis + Mailpit (Dev)
+  # ---------------------------------------------------------------------------
+  mail-redis:
+    image: redis:7-alpine
+    container_name: ufpb_mail_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - mail_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - ufpb_sso_net
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: ufpb_mailpit
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_UI_PORT:-8025}:8025"
+      - "${MAILPIT_SMTP_PORT:-1025}:1025"
+    networks:
+      - ufpb_sso_net
+
+  mail-service:
+    build:
+      context: ./mail-service
+      dockerfile: Dockerfile
+    container_name: ufpb_mail_service
+    restart: unless-stopped
+    depends_on:
+      mail-redis:
+        condition: service_healthy
+    ports:
+      - "${MAIL_PORT:-4100}:4100"
+    environment:
+      NODE_ENV: production
+      MAIL_PORT: 4100
+      MAIL_HOST: 0.0.0.0
+      MAIL_API_KEY: ${MAIL_API_KEY:-}
+      SSO_SECRET: ${SSO_SECRET:-dda44fc86d93b0f196a4ad1612a17e9cfd451e3f29f9e25ad3bec3fab02030df82765460ededd62e84ff65d54f179d94}
+      REDIS_URL: redis://mail-redis:6379
+      SMTP_HOST: ${SMTP_HOST:-mailpit}
+      SMTP_PORT: ${SMTP_PORT:-1025}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-Portal UFPB <noreply@ufpb.local>}
+    networks:
+      - ufpb_sso_net
+
 networks:
   ufpb_sso_net:
     driver: bridge
@@ -180,3 +235,4 @@ volumes:
   ed_data:
   ets_dbdata:
   ets_storage:
+  mail_redis_data:

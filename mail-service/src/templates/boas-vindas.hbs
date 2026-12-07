@@ -1,0 +1,12 @@
+<p>Olá, <strong>{{nome}}</strong>!</p>
+<p>Seu acesso ao <strong>{{#if sistema}}{{sistema}}{{else}}Portal Gateway UFPB{{/if}}</strong> foi criado com sucesso.</p>
+{{#if usuario}}
+<p><strong>Usuário / SIAPE:</strong> {{usuario}}</p>
+{{/if}}
+{{#if link}}
+<p style="margin:24px 0;">
+  <a href="{{link}}" style="background:#0f3d6e;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:6px;display:inline-block;font-weight:600;">
+    Acessar Portal
+  </a>
+</p>
+{{/if}}

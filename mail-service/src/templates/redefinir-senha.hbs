@@ -1,0 +1,13 @@
+<p>Olá{{#if nome}}, <strong>{{nome}}</strong>{{/if}},</p>
+<p>Recebemos uma solicitação para redefinir a sua senha de acesso.</p>
+{{#if link}}
+<p style="margin:24px 0;">
+  <a href="{{link}}" style="background:#0f3d6e;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:6px;display:inline-block;font-weight:600;">
+    Redefinir Senha
+  </a>
+</p>
+{{/if}}
+{{#if expiracao}}
+<p style="font-size:13px;color:#6b7280;">Este link expira em {{expiracao}}.</p>
+{{/if}}
+<p style="font-size:13px;color:#6b7280;">Se você não solicitou esta alteração, ignore este e-mail.</p>

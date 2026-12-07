@@ -1,0 +1,19 @@
+{
+  "name": "ufpb-mail-service",
+  "version": "1.0.0",
+  "description": "Serviço centralizado de mensageria e envio assíncrono de e-mails para o Gateway UFPB",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "worker": "node src/worker.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "bullmq": "^5.41.2",
+    "handlebars": "^4.7.8",
+    "ioredis": "^5.5.0",
+    "nodemailer": "^6.10.0"
+  }
+}
