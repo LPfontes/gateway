@@ -270,9 +270,9 @@ export function criarServidorGateway() {
           },
           {
             id: 'ets',
-            sigla: 'ETS',
-            nome: 'Sistema ETS / UFPB',
-            subtitulo: 'Análise de Cargas Horárias de Cursos • ETS',
+            sigla: 'CHC',
+            nome: 'Carga Horária de Cursos',
+            subtitulo: 'Análise de Cargas Horárias de Cursos • ETS/UFPB',
             descricao: 'Gestão acadêmica de cursos, módulos, semestres, ofertas de disciplinas, registros de aulas ministradas e extratos curriculares.',
             url: CONFIG.etsUrl,
             ssoPath: '/sso/login?token=',
