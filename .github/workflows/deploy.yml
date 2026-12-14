@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Atualizar repositório e containers na VPS
         uses: appleboy/ssh-action@v1.2.0
+        env:
+          VPS_APP_DIR: ${{ secrets.VPS_APP_DIR }}
         with:
           host: ${{ secrets.VPS_HOST }}
           port: ${{ secrets.VPS_PORT }}
@@ -20,6 +22,10 @@ jobs:
           envs: VPS_APP_DIR
           script: |
             set -e
+            if [ -z "$VPS_APP_DIR" ]; then
+              echo "Erro: Secret VPS_APP_DIR não configurado no GitHub."
+              exit 1
+            fi
             cd "$VPS_APP_DIR"
             git pull origin main
             git submodule sync --recursive
