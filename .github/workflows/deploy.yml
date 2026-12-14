@@ -29,6 +29,11 @@ jobs:
             cd "$VPS_APP_DIR"
             git pull origin main
             git submodule sync --recursive
+            for sub in SPD ed Sistema-ets; do
+              if [ -d "$sub" ] && [ ! -f "$sub/.git" ]; then
+                rm -rf "$sub"
+              fi
+            done
             git submodule update --init --recursive
             docker compose up -d --build --remove-orphans
             docker image prune -f
